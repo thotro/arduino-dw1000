@@ -368,6 +368,7 @@ int16_t DW1000RangingClass::detectMessageType(byte datas[]) {
 		//we have a short mac frame message (poll, range, range report, etc..)
 		return datas[SHORT_MAC_LEN];
 	}
+	return -1;
 }
 
 void DW1000RangingClass::loop() {
@@ -452,6 +453,10 @@ void DW1000RangingClass::loop() {
 		
 		int messageType = detectMessageType(data);
 		
+		if(messageType < 0) {
+			return;
+		}
+
 		//we have just received a BLINK message from tag
 		if(messageType == BLINK && _type == ANCHOR) {
 			byte address[8];
